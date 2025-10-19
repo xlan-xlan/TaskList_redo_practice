@@ -1,0 +1,25 @@
+<p>tasklist works!</p>
+<form [formGroup] = "newTask" (ngSubmit) = "onSubmit()">
+    <label for = 'title'>Enter Title</label>
+    <input id = 'title' type = "text" formControlName="title">
+    <p *ngIf="title.hasError('required') && title.touched" [ngStyle]="{'color':'red'}">title can't be empty</p>
+    <label for = 'description'>Enter Description</label>
+    <input id = 'description' type = 'text' formControlName="description">
+    <p *ngIf="description.hasError('required') && description.touched" [ngStyle]="{'color':'red'}">Description can't be empty</p>
+    <button type = "submit">AddTask</button>
+</form>
+<form [formGroup] = "searchTask" (ngSubmit) = "onSearch()">
+    <label for ='search'>Search By Title</label>
+    <input id = 'search' type = "text" formControlName="search">
+    <p *ngIf="search.hasError('required') && search.touched" [ngStyle]="{'color':'red'}">search can't be empty</p>
+    <button type = "submit">Search</button>
+</form>
+<ng-template #noTasks>
+    no tasks available
+</ng-template>
+<ul *ngIf = "tasks.length > 0; else noTasks">
+    <li appChangeColor *ngFor = "let task of tasks" >
+        <p>{{task.title}}</p>
+        <p>{{task.description}}</p>
+    </li>
+</ul>
